@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Clinton Likuka — web developer based in Cameroon. HTML, CSS, JavaScript, React and WordPress projects, plus Clinstack Production Studios.">
+  <title>Clinton Likuka — Web Developer</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <!-- Set the theme before CSS paints, so there is no flash of the wrong theme -->
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home" aria-label="Clinton Likuka, home">CL<span>.</span></a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#resume">Résumé</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+          <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+        </button>
+        <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero" id="home">
+      <div class="container">
+        <p class="eyebrow reveal">Web developer · Cameroon</p>
+        <h1 class="reveal">Clinton<br>Likuka<span class="accent">.</span></h1>
+        <p class="hero-lead reveal">I build responsive websites and web apps with HTML, CSS, JavaScript and React — and I run a small production studio, so I care as much about how a page <em>feels</em> as how it is coded.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#projects">See my projects</a>
+          <a class="btn btn-ghost" href="https://github.com/101clinton" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
+        <dl class="hero-facts reveal">
+          <div><dt>Public repositories</dt><dd>15</dd></div>
+          <div><dt>On GitHub since</dt><dd>2025</dd></div>
+          <div><dt>Also runs</dt><dd>Clinstack Studios</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= About ================= -->
+    <section class="section" id="about">
+      <div class="container two-col">
+        <div class="reveal">
+          <p class="eyebrow">01 — About me</p>
+          <h2>Code, with a<br>storyteller's eye.</h2>
+        </div>
+        <div class="prose reveal">
+          <p>I'm a web developer based in Cameroon. My core stack is <strong>HTML, CSS, JavaScript, React and WordPress</strong>, and my GitHub shows the route I've taken to get here: JavaScript fundamentals and MERN training projects, SCSS layouts, TypeScript front ends, and small back ends in JavaScript and Python.</p>
+          <p>Alongside development I run <strong>Clinstack Production Studios</strong>, a short-form video and motion-content channel I started in February 2025. Making content people actually stop scrolling for has trained the same instincts I bring to a landing page — a clear hook, fast pacing, and nothing on screen that doesn't earn its place.</p>
+          <p>Right now I'm working through a series of internship projects, building each one in public on GitHub. This portfolio is the first of them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Skills ================= -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <p class="eyebrow reveal">02 — Skills</p>
+        <h2 class="reveal">Tech stack</h2>
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <h3>Front end</h3>
+            <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript (ES6+)</li><li>React</li><li>TypeScript</li><li>SCSS / Sass</li></ul>
+            <p>Semantic markup, mobile-first responsive layouts with Flexbox and CSS Grid, and component-based interfaces.</p>
+          </article>
+          <article class="skill-card reveal">
+            <h3>Back end &amp; data</h3>
+            <ul class="tags"><li>Node.js</li><li>MERN training</li><li>Python</li><li>REST basics</li></ul>
+            <p>Small APIs and back ends built for my own projects, including a Python back end paired with a TypeScript front end.</p>
+          </article>
+          <article class="skill-card reveal">
+            <h3>Tools &amp; platforms</h3>
+            <ul class="tags"><li>Git &amp; GitHub</li><li>WordPress</li><li>Vercel</li><li>GitHub Pages</li><li>ESLint</li></ul>
+            <p>Version control on every project, and deploying static and JavaScript sites to modern hosting.</p>
+          </article>
+          <article class="skill-card reveal">
+            <h3>Content &amp; motion</h3>
+            <ul class="tags"><li>Short-form video</li><li>2D animation</li><li>Motion graphics</li><li>Thumbnails</li></ul>
+            <p>Through Clinstack Production Studios: scripting, editing and packaging short videos for YouTube, TikTok and Facebook.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Projects ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <p class="eyebrow reveal">03 — Featured projects</p>
+        <h2 class="reveal">Selected work</h2>
+        <p class="section-lead reveal">Real repositories from my GitHub. Open any project for what it is and what I learned building it.</p>
+
+        <div class="projects-grid" id="projects-grid"><!-- Cards are rendered by js/script.js from one data list --></div>
+        <noscript><p class="section-lead">See all of my projects on <a href="https://github.com/101clinton">github.com/101clinton</a>.</p></noscript>
+
+        <p class="more-work reveal">Smaller builds and exercises — a to-do app, a JavaScript carousel, a mail app and more — live on
+          <a href="https://github.com/101clinton?tab=repositories" target="_blank" rel="noopener noreferrer">my GitHub</a>.</p>
+      </div>
+    </section>
+
+    <!-- ================= Résumé ================= -->
+    <section class="section section-alt" id="resume">
+      <div class="container two-col">
+        <div class="reveal">
+          <p class="eyebrow">04 — Résumé</p>
+          <h2>Experience<br>&amp; credentials</h2>
+          <a class="btn btn-primary" href="resume.html">View / print résumé</a>
+        </div>
+        <ol class="timeline reveal">
+          <li>
+            <p class="timeline-date">2026 — Present</p>
+            <h3>Developer internship projects</h3>
+            <p>Building a series of assigned projects in public on GitHub, starting with this portfolio: semantic HTML5, modern CSS, ES6+ JavaScript and live deployment.</p>
+          </li>
+          <li>
+            <p class="timeline-date">2025 — Present</p>
+            <h3>Web developer — Fiverr</h3>
+            <p>Web development profile as <a href="https://www.fiverr.com/bro_clinton" target="_blank" rel="noopener noreferrer">@bro_clinton</a>, focused on HTML, CSS, JavaScript, React and WordPress websites.</p>
+          </li>
+          <li>
+            <p class="timeline-date">Feb 2025 — Present</p>
+            <h3>Founder, Clinstack Production Studios</h3>
+            <p>Short-form video and 2D animated storytelling on <a href="https://www.youtube.com/@clin_stack" target="_blank" rel="noopener noreferrer">YouTube (@clin_stack)</a>, TikTok and Facebook — scripting, animation, editing and channel packaging.</p>
+          </li>
+          <li>
+            <p class="timeline-date">Apr 2025 — Present</p>
+            <h3>Open-source practice on GitHub</h3>
+            <p>15 public repositories: JavaScript and MERN training, SCSS layouts, TypeScript front ends, and JavaScript/Python back ends.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= Contact ================= -->
+    <section class="section" id="contact">
+      <div class="container two-col">
+        <div class="reveal">
+          <p class="eyebrow">05 — Contact</p>
+          <h2>Let's build<br>something.</h2>
+          <p class="section-lead">The fastest way to reach me is through GitHub or Fiverr.</p>
+          <ul class="contact-links">
+            <li><a href="https://github.com/101clinton" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>@101clinton</strong></a></li>
+            <li><a href="https://www.fiverr.com/bro_clinton" target="_blank" rel="noopener noreferrer"><span>Fiverr</span><strong>@bro_clinton</strong></a></li>
+            <li><a href="https://www.youtube.com/@clin_stack" target="_blank" rel="noopener noreferrer"><span>YouTube</span><strong>@clin_stack</strong></a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Clinton Likuka · Cameroon</p>
+      <p>Built with semantic HTML, modern CSS and vanilla JavaScript.</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project modal: native <dialog> gives us Escape-to-close and a backdrop for free -->
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close project details">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <p class="eyebrow" id="modal-index"></p>
+    <h3 id="modal-title"></h3>
+    <ul class="tags" id="modal-tags"></ul>
+    <p id="modal-description"></p>
+    <h4>What I built &amp; learned</h4>
+    <p id="modal-learned"></p>
+    <div class="modal-actions" id="modal-actions"></div>
+  </dialog>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
