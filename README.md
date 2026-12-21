@@ -16,7 +16,7 @@ A sleek, mobile-first developer portfolio showcasing my technical projects, rés
 - **Project modal popups** — native `<dialog>` element (Escape to close, backdrop click, focus returned to the button that opened it). Cards and modals are rendered from one data list in `js/script.js`, so they can never disagree
 - **Scroll-reveal animations** — subtle, and disabled for `prefers-reduced-motion`
 - **Accessible by default** — skip link, ARIA labels and states, visible focus rings, keyboard-friendly modal and menu, content visible even with JavaScript off
-- **Printable résumé** — `resume.html`, with a print / save-as-PDF button
+- **Printable résumé** — `resume.html` contains my full CV: professional summary, core technical skills, experience at ZENVATECH, CREATIVE INFINY and HUIB, selected projects (BusGo, Plex One, Kelcy), additional deployed products and education, with a print / save-as-PDF button
 - **Contact form** — validated in JavaScript and delivered directly to my email through [Web3Forms](https://web3forms.com) (AJAX, so visitors never leave the page), with a honeypot field for spam bots
 
 ## Tech stack
@@ -89,5 +89,6 @@ Then visit `http://localhost:8000`.
 **Clinton Likuka** — software developer based in Cameroon, and founder of Clinstack Production Studios.
 
 - GitHub: [@101clinton](https://github.com/101clinton)
+- LinkedIn: [clintonlikuka](https://linkedin.com/in/clintonlikuka)
 - Fiverr: [@bro_clinton](https://www.fiverr.com/bro_clinton)
 - YouTube: [@clin_stack](https://www.youtube.com/@clin_stack)
