@@ -2,12 +2,13 @@
 
 /* ============================================================
    CONFIG — contact form delivery.
-   The form sends messages directly to this email through
-   FormSubmit (https://formsubmit.co), a free form-to-email
-   service for static sites. No account or API key needed.
-   The first submission triggers a one-time activation email.
+   The form sends messages directly to my email through
+   Web3Forms (https://web3forms.com), a fast form-to-email
+   service for static sites. The access key is a public
+   alias for my inbox, not a secret password.
    ============================================================ */
 const CONFIG = {
+  web3formsAccessKey: '48bc4c6b-9abd-4b7a-882f-42d986313020',
   contactEmail: 'hebrewclinton5@gmail.com',
 };
 
@@ -174,7 +175,7 @@ form.addEventListener('submit', async (event) => {
   const message = form.elements.message.value.trim();
   const button = form.querySelector('button[type="submit"]');
 
-  if (form.elements._honey.value) return; // bot caught by the honeypot
+  if (form.elements.botcheck.checked) return; // bot caught by the honeypot
 
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     status.textContent = 'Please add your name, a valid email and a message.';
@@ -186,25 +187,24 @@ form.addEventListener('submit', async (event) => {
   button.disabled = true;
 
   try {
-    const response = await fetch(`https://formsubmit.co/ajax/${CONFIG.contactEmail}`, {
+    const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
+        access_key: CONFIG.web3formsAccessKey,
         name,
         email,
         message,
-        _subject: `Portfolio message from ${name}`,
-        _template: 'table',
-        _captcha: 'false',
+        subject: `Portfolio message from ${name}`,
+        from_name: 'Clinton Likuka Portfolio',
+        replyto: email,
       }),
     });
     const result = await response.json().catch(() => ({}));
 
-    if (response.ok && String(result.success) === 'true') {
+    if (response.ok && result.success) {
       form.reset();
       status.textContent = 'Thank you! Your message has been sent directly to my email. I will reply soon.';
-    } else if (/activ/i.test(result.message || '')) {
-      status.textContent = 'The form is being activated. Please try again in a few minutes.';
     } else {
       throw new Error(result.message || 'Submission failed');
     }

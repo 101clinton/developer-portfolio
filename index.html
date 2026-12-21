@@ -182,12 +182,12 @@
           </ul>
         </div>
 
-        <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/hebrewclinton5@gmail.com" method="POST" novalidate>
-          <!-- FormSubmit settings + honeypot (hidden from people, catches bots) -->
-          <input type="hidden" name="_subject" value="New message from my portfolio website">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <form class="contact-form reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <!-- Web3Forms access key (public alias for my inbox, not a secret) + honeypot -->
+          <input type="hidden" name="access_key" value="48bc4c6b-9abd-4b7a-882f-42d986313020">
+          <input type="hidden" name="subject" value="New message from my portfolio website">
+          <input type="hidden" name="from_name" value="Clinton Likuka Portfolio">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="field">
             <label for="name">Your name</label>
             <input id="name" name="name" type="text" autocomplete="name" required>

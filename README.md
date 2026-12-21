@@ -17,7 +17,7 @@ A sleek, mobile-first developer portfolio showcasing my technical projects, rés
 - **Scroll-reveal animations** — subtle, and disabled for `prefers-reduced-motion`
 - **Accessible by default** — skip link, ARIA labels and states, visible focus rings, keyboard-friendly modal and menu, content visible even with JavaScript off
 - **Printable résumé** — `resume.html`, with a print / save-as-PDF button
-- **Contact form** — validated in JavaScript and delivered directly to my email through [FormSubmit](https://formsubmit.co) (AJAX, so visitors never leave the page), with a honeypot field for spam bots
+- **Contact form** — validated in JavaScript and delivered directly to my email through [Web3Forms](https://web3forms.com) (AJAX, so visitors never leave the page), with a honeypot field for spam bots
 
 ## Tech stack
 
@@ -80,7 +80,7 @@ Then visit `http://localhost:8000`.
 
 ## Customising
 
-- **Contact email:** messages go to `CONFIG.contactEmail` at the top of `js/script.js` via FormSubmit. Changing the address requires a one-time activation email for the new inbox.
+- **Contact form:** messages are delivered by Web3Forms using `CONFIG.web3formsAccessKey` at the top of `js/script.js` (a public alias for my inbox, not a secret).
 - **Projects:** edit the `PROJECTS` array in `js/script.js` — cards and modals update together.
 - **Colours:** change the custom properties at the top of `css/styles.css` (light theme in `:root`, dark in `[data-theme="dark"]`).
 
