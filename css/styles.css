@@ -107,21 +107,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .hero-photo {
   position: relative; margin: 0; width: min(100%, 430px);
 }
-.photo-frame { position: relative; }
-.photo-frame::before {
-  content: ""; position: absolute; inset: 16px -16px -16px 16px;
-  border: 1px solid var(--accent); border-radius: calc(var(--radius) + 6px);
-}
+/* Plain, sleek portrait: no border or frame, just soft corners and shadow */
 .hero-photo img {
-  position: relative; display: block; width: 100%; height: auto;
+  display: block; width: 100%; height: auto;
   aspect-ratio: 4 / 5; object-fit: cover; object-position: center top;
-  border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px);
-  box-shadow: var(--shadow); background: var(--bg-alt);
-}
-.hero-photo figcaption {
-  margin-top: 1.6rem;
-  font-family: var(--mono); font-size: .72rem; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  border-radius: var(--radius); background: var(--bg-alt);
+  box-shadow: var(--shadow);
 }
 .hero-lead { font-size: clamp(1.08rem, 2.6vw, 1.35rem); color: var(--muted); max-width: 38rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 0; }
