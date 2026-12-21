@@ -1,13 +1,14 @@
 'use strict';
 
 /* ============================================================
-   CONFIG — the one place to edit before going live.
-   Set `contactEmail` to a public email address to make the
-   contact form open the visitor's mail app. Leave it empty
-   and the form will point people to GitHub / Fiverr instead.
+   CONFIG — contact form delivery.
+   The form sends messages directly to this email through
+   FormSubmit (https://formsubmit.co), a free form-to-email
+   service for static sites. No account or API key needed.
+   The first submission triggers a one-time activation email.
    ============================================================ */
 const CONFIG = {
-  contactEmail: '',
+  contactEmail: 'hebrewclinton5@gmail.com',
 };
 
 document.documentElement.classList.add('js');
@@ -166,11 +167,14 @@ document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('#form-status');
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   const name = form.elements.name.value.trim();
   const email = form.elements.email.value.trim();
   const message = form.elements.message.value.trim();
+  const button = form.querySelector('button[type="submit"]');
+
+  if (form.elements._honey.value) return; // bot caught by the honeypot
 
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     status.textContent = 'Please add your name, a valid email and a message.';
@@ -178,17 +182,38 @@ form.addEventListener('submit', (event) => {
     return;
   }
   status.classList.remove('error');
+  status.textContent = 'Sending your message…';
+  button.disabled = true;
 
-  if (CONFIG.contactEmail) {
-    const subject = encodeURIComponent(`Portfolio message from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:${CONFIG.contactEmail}?subject=${subject}&body=${body}`;
-    status.textContent = 'Opening your mail app…';
-  } else {
-    /* No public email set yet — be honest instead of pretending to send. */
-    status.innerHTML = 'Thanks! This form is not connected to an inbox yet — please reach me on ' +
-      '<a href="https://github.com/101clinton" target="_blank" rel="noopener noreferrer">GitHub</a> or ' +
-      '<a href="https://www.fiverr.com/bro_clinton" target="_blank" rel="noopener noreferrer">Fiverr</a> and I will reply there.';
+  try {
+    const response = await fetch(`https://formsubmit.co/ajax/${CONFIG.contactEmail}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name,
+        email,
+        message,
+        _subject: `Portfolio message from ${name}`,
+        _template: 'table',
+        _captcha: 'false',
+      }),
+    });
+    const result = await response.json().catch(() => ({}));
+
+    if (response.ok && String(result.success) === 'true') {
+      form.reset();
+      status.textContent = 'Thank you! Your message has been sent directly to my email. I will reply soon.';
+    } else if (/activ/i.test(result.message || '')) {
+      status.textContent = 'The form is being activated. Please try again in a few minutes.';
+    } else {
+      throw new Error(result.message || 'Submission failed');
+    }
+  } catch (error) {
+    status.classList.add('error');
+    status.innerHTML = 'Sorry, the message could not be sent. Please email me directly at ' +
+      `<a href="mailto:${CONFIG.contactEmail}">${CONFIG.contactEmail}</a>.`;
+  } finally {
+    button.disabled = false;
   }
 });
 

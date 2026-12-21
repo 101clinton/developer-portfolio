@@ -174,7 +174,7 @@
         <div class="reveal">
           <p class="eyebrow">05 — Contact</p>
           <h2>Let's build<br>something.</h2>
-          <p class="section-lead">The fastest way to reach me is through GitHub or Fiverr.</p>
+          <p class="section-lead">Fill in the form and your message comes directly to my email. You can also reach me on GitHub or Fiverr.</p>
           <ul class="contact-links">
             <li><a href="https://github.com/101clinton" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>@101clinton</strong></a></li>
             <li><a href="https://www.fiverr.com/bro_clinton" target="_blank" rel="noopener noreferrer"><span>Fiverr</span><strong>@bro_clinton</strong></a></li>
@@ -182,7 +182,12 @@
           </ul>
         </div>
 
-        <form class="contact-form reveal" id="contact-form" novalidate>
+        <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/hebrewclinton5@gmail.com" method="POST" novalidate>
+          <!-- FormSubmit settings + honeypot (hidden from people, catches bots) -->
+          <input type="hidden" name="_subject" value="New message from my portfolio website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="field">
             <label for="name">Your name</label>
             <input id="name" name="name" type="text" autocomplete="name" required>
