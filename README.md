@@ -86,7 +86,7 @@ Then visit `http://localhost:8000`.
 
 ## Author
 
-**Clinton Likuka** — web developer based in Cameroon, and founder of Clinstack Production Studios.
+**Clinton Likuka** — software developer based in Cameroon, and founder of Clinstack Production Studios.
 
 - GitHub: [@101clinton](https://github.com/101clinton)
 - Fiverr: [@bro_clinton](https://www.fiverr.com/bro_clinton)
