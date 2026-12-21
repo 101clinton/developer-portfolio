@@ -2,7 +2,8 @@
 
 A sleek, mobile-first developer portfolio showcasing my technical projects, résumé, tech stack and contact links. Built with plain semantic HTML5, modern CSS3 and vanilla JavaScript (ES6+) — no framework, no build step, no CDN dependencies, so it loads fast and deploys anywhere.
 
-**Live site:** _coming soon — URL will be added after deployment_
+**Live site:** **Live site:** https://101clinton.github.io/developer-portfolio/
+
 
 <!-- Screenshot: add docs/screenshots/desktop.png here once deployed -->
 <!-- ![Portfolio screenshot](docs/screenshots/desktop.png) -->
