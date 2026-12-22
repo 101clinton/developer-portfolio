@@ -156,7 +156,9 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 /* ---------- Skills ---------- */
 .skills-grid { display: grid; gap: 1rem; margin-top: 2.5rem; }
-.skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; }
+.skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; overflow: hidden; }
+.skill-media { margin: -1.6rem -1.6rem 1.4rem; border-bottom: 1px solid var(--line); background: #171410; }
+.skill-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 .skill-card h3 { font-size: 1.25rem; }
 .skill-card p { color: var(--muted); margin: 1rem 0 0; font-size: .96rem; }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; }
