@@ -41,25 +41,11 @@ const PROJECTS = [
     links: [{ label: 'GitHub repo', url: 'https://github.com/101clinton/Voting-Poll-App' }],
   },
   {
-    title: 'Clinstack Portfolio',
-    tags: ['TypeScript', 'ESLint'],
-    summary: 'A TypeScript portfolio site for my production studio, with linting set up from the start.',
-    learned: 'Moving from plain JavaScript to TypeScript on a project I actually cared about — my own studio — and letting ESLint catch mistakes before the browser did.',
-    links: [{ label: 'GitHub repo', url: 'https://github.com/101clinton/clinstack-portfolio' }],
-  },
-  {
     title: 'Food Recipe App',
     tags: ['HTML', 'CSS', 'JavaScript'],
     summary: 'A recipe browsing app built with plain HTML, CSS and JavaScript — no framework.',
     learned: 'Building without a framework shows you what the framework was doing for you: rendering lists by hand, wiring up events, and styling cards that still look good when the content length changes.',
     links: [{ label: 'GitHub repo', url: 'https://github.com/101clinton/Clinton-s-Food-recipee-app' }],
-  },
-  {
-    title: 'Sass Restaurant',
-    tags: ['SCSS / Sass', 'HTML', 'JavaScript'],
-    summary: 'A restaurant website styled with Sass instead of plain CSS.',
-    learned: 'My Sass practice ground: variables, nesting and partials, and seeing how much easier a design is to change when colours and spacing live in one place.',
-    links: [{ label: 'GitHub repo', url: 'https://github.com/101clinton/Sass-restaurant' }],
   },
 ];
 
