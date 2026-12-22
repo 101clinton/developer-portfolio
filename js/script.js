@@ -18,6 +18,8 @@ document.documentElement.classList.add('js');
 const PROJECTS = [
   {
     title: 'Clintonify AI',
+    image: 'assets/images/clintonify-ai.jpg',
+    imageAlt: 'Screenshot of the Clintonify AI chat interface',
     tags: ['TypeScript', 'Python', 'Front end + back end'],
     summary: 'An AI web app split into two repositories: a TypeScript front end and a separate Python back end.',
     learned: 'This was my first project built as two halves that have to talk to each other, rather than one folder of pages. It taught me to think about where the interface ends and the server begins, and to keep each side in its own repository with its own setup.',
@@ -28,6 +30,8 @@ const PROJECTS = [
   },
   {
     title: 'AI Agency Site',
+    image: 'assets/images/ai-agency-site.jpg',
+    imageAlt: 'Screenshot of the AI Agency Site homepage',
     tags: ['JavaScript', 'Responsive layout'],
     summary: 'A marketing website for an AI agency concept, built as a JavaScript project with its own build setup.',
     learned: 'Agency sites live or die on first impressions, so this one was practice in hierarchy: a strong hero, clear sections, and calls to action that stay obvious on a phone as well as a desktop.',
@@ -35,6 +39,8 @@ const PROJECTS = [
   },
   {
     title: 'Voting Poll App',
+    image: 'assets/images/voting-poll-app.jpg',
+    imageAlt: 'Screenshot of the Voting Poll App results chart',
     tags: ['JavaScript', 'State & UI updates'],
     summary: 'A polling app where visitors cast a vote and see the results update.',
     learned: 'Small app, core lesson: keeping data and the screen in sync. Every vote has to update the counts, the percentages and the bars together, without the page ever showing stale numbers.',
@@ -42,6 +48,8 @@ const PROJECTS = [
   },
   {
     title: 'Food Recipe App',
+    image: 'assets/images/food-recipe-app.jpg',
+    imageAlt: 'Screenshot of the Food Recipe App search page',
     tags: ['HTML', 'CSS', 'JavaScript'],
     summary: 'A recipe browsing app built with plain HTML, CSS and JavaScript — no framework.',
     learned: 'Building without a framework shows you what the framework was doing for you: rendering lists by hand, wiring up events, and styling cards that still look good when the content length changes.',
@@ -54,6 +62,7 @@ const PROJECTS = [
 const grid = document.querySelector('#projects-grid');
 grid.innerHTML = PROJECTS.map((project, i) => `
   <article class="project-card reveal">
+    <div class="project-media"><img src="${project.image}" alt="${project.imageAlt}" width="800" height="500" loading="lazy"></div>
     <p class="project-index">${String(i + 1).padStart(2, '0')}</p>
     <h3>${project.title}</h3>
     <p class="project-summary">${project.summary}</p>
@@ -74,6 +83,9 @@ function openProject(index, trigger) {
   document.querySelector('#modal-index').textContent =
     `Project ${String(index + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
   document.querySelector('#modal-title').textContent = project.title;
+  const modalImage = document.querySelector('#modal-image');
+  modalImage.src = project.image;
+  modalImage.alt = project.imageAlt;
   document.querySelector('#modal-tags').innerHTML =
     project.tags.map((tag) => `<li>${tag}</li>`).join('');
   document.querySelector('#modal-description').textContent = project.summary;

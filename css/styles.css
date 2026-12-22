@@ -170,9 +170,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .project-card {
   display: flex; flex-direction: column; gap: .9rem;
   background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 1.6rem;
+  border-radius: var(--radius); padding: 1.6rem; overflow: hidden;
   transition: transform .2s, box-shadow .2s, border-color .2s;
 }
+/* Screenshot at the top of each card, bleeding to the card edges */
+.project-media { margin: -1.6rem -1.6rem 0; border-bottom: 1px solid var(--line); background: var(--bg-alt); }
+.project-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; }
 .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--accent); }
 .project-index { font-family: var(--mono); color: var(--accent); font-weight: 800; font-size: .82rem; }
 .project-card h3 { font-size: 1.45rem; margin: 0; }
@@ -224,6 +227,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 }
 .modal::backdrop { background: rgb(10 8 5 / .62); backdrop-filter: blur(4px); }
 .modal h3 { font-size: 2rem; }
+.modal-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center top; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 1.2rem; background: var(--bg-alt); }
 .modal h4 { margin: 1.5rem 0 .4rem; }
 .modal p { color: var(--muted); }
 .modal .tags { margin-bottom: 1.2rem; }
